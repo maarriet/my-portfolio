@@ -61,18 +61,17 @@ export default function GitHubRepos() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {repos.map((repo) => (
-            <div key={repo.id} 
-                 className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 hover:shadow-lg transition-shadow border border-gray-200 dark:border-gray-700">
+            <a key={repo.id}
+               href={repo.html_url}
+               target="_blank"
+               rel="noopener noreferrer"
+               className="block bg-gray-50 dark:bg-gray-800 rounded-lg p-6 hover:shadow-xl transition-shadow border border-gray-200 dark:border-gray-700">
+              
               <div className="flex justify-between items-start mb-4">
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {repo.name}
                 </h3>
-                <a href={repo.html_url} 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
-                  <ExternalLink size={20} />
-                </a>
+                <ExternalLink size={20} className="text-gray-500 dark:text-gray-400" />
               </div>
               
               <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm">
@@ -110,7 +109,7 @@ export default function GitHubRepos() {
                   </span>
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
